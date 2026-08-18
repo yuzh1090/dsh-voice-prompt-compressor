@@ -1,0 +1,8 @@
+# voice-prompt-compressor bundle patch: 把插件挂进 profile 层栈。
+# 用户可在自己 profile 的 patch 行里以同 id 覆盖 mode / keepPoliteness。
+- insert:
+    - id: voice-prompt-compressor
+      name: 'dsh-voice-prompt-compressor'
+      config:
+        mode: balanced
+        keepPoliteness: false
