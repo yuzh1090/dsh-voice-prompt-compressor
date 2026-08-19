@@ -20,5 +20,6 @@ test('skill provider: get() 返回完整 body（frontmatter 已剥离）', async
   assert.ok(def)
   assert.ok(def.content.includes('# Voice Prompt Compressor'))
   assert.ok(def.content.includes('compress_voice_text'))
+  assert.ok(!def.content.includes('---'))
   assert.equal(def.resourceBase.kind, 'directory')
 })

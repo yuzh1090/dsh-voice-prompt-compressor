@@ -7,7 +7,7 @@ DeepSeek Harness（DSH）插件：去除语音转写文本中的填充词、重�
 
 ## 特性
 
-- **确定性本地压缩**——规整 → 去填充词 → 去重 → 去客套。无网络、无 LLM 调用、不消耗 token。
+- **确定性本地压缩**——规整 → 去填充词 → 去客套 → 去重。无网络、无 LLM 调用、不消耗 token。
 - **中英双语词表**——中文与英文的填充词、插入语、客套语；按 CJK 占比自动检测语言。
 - **`compress_voice_text` 工具**——agent 可直接调用；返回压缩文本与节省统计
   （`estimatedTokensSaved`、`ratio`、各类删除计数）。
@@ -24,6 +24,8 @@ dsh plugin --profile web add /path/to/dsh-voice-prompt-compressor
 # 发布 npm 之后
 dsh plugin --profile web add dsh-voice-prompt-compressor
 ```
+
+**注意：** `dist/` 未入库——克隆后请先运行 `npm install && npm run build` 再安装。
 
 安装后刷新页面。插件会注册一个工具与一个 skill，新会话中即可使用。
 
@@ -74,9 +76,9 @@ skill，调用 `compress_voice_text`，然后给出压缩后的四段式 Prompt�
 2. **去填充词**——删除填充词与话语标记（`嗯`、`那个`、`就是说`、`然后`、`um`、`like`、
    `you know`、`basically` 等）。有实义歧义的指示词（`那个`/`这个`/`就是`）在 balanced 模式
    下只删标点/空白邻接处；aggressive 模式任意位置删除，并额外删除插入语（`说实话`、`frankly` 等）。
-3. **去重**——折叠相邻重复（`不对不对` → `不对`、`very very` → `very`）。
-4. **去客套**——删除客套语（`麻烦你`、`please`、`could you`、`thanks` 等），
+3. **去客套**——删除客套语（`麻烦你`、`please`、`could you`、`thanks` 等），
    除非 `keepPoliteness: true`。
+4. **去重**——折叠相邻重复（`不对不对` → `不对`、`very very` → `very`）。
 
 压缩只做机械删减，不做语义改写；技术要求、约束、边界条件与业务规则原样保留。
 

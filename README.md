@@ -8,7 +8,7 @@ speech-to-text / dictation output, then helps organize the result into a structu
 
 ## Features
 
-- **Deterministic local compression** — normalize → strip fillers → dedupe → strip politeness.
+- **Deterministic local compression** — normalize → strip fillers → strip politeness → dedupe.
   No network, no LLM call, no tokens spent.
 - **Bilingual wordlists** — Chinese and English fillers, hedges, and politeness phrases; `auto`
   language detection by CJK ratio.
@@ -27,6 +27,8 @@ dsh plugin --profile web add /path/to/dsh-voice-prompt-compressor
 # after publishing to npm
 dsh plugin --profile web add dsh-voice-prompt-compressor
 ```
+
+**Note:** `dist/` is not committed — after cloning, run `npm install && npm run build` before installing.
 
 Refresh the web page after installing. The plugin registers a tool and a skill; both become
 available in new sessions.
@@ -78,11 +80,12 @@ The pipeline is purely mechanical and deterministic:
 1. **normalize** — full-width alphanumerics to half-width, unify whitespace.
 2. **strip-fillers** — remove filler words and discourse markers (`嗯`, `那个`, `就是说`, `然后`,
    `um`, `like`, `you know`, `basically`, …). Ambiguous demonstratives (`那个` / `这个` / `就是`)
-   are only removed adjacent to punctuation in `balanced` mode; `aggressive` removes them anywhere
+   are only removed adjacent to punctuation or whitespace in `balanced` mode; `aggressive` removes
+   them anywhere
    plus hedges (`说实话`, `frankly`, …).
-3. **dedupe** — collapse adjacent repeats (`不对不对` → `不对`, `very very` → `very`).
-4. **strip-politeness** — remove politeness padding (`麻烦你`, `please`, `could you`, `thanks`, …)
+3. **strip-politeness** — remove politeness padding (`麻烦你`, `please`, `could you`, `thanks`, …)
    unless `keepPoliteness: true`.
+4. **dedupe** — collapse adjacent repeats (`不对不对` → `不对`, `very very` → `very`).
 
 Compression is mechanical only — it never rewrites meaning. Technical requirements, constraints,
 edge cases, and business rules are preserved verbatim.
